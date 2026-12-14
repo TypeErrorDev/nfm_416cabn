@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import StandardsSelector from "./components/StandardsSelector";
 import ParticipantCount from "./components/ParticipantCount";
 import RouteCarousel from "./components/RouteCarousel";
+import Image from "next/image";
 
 const eventFacts = [
   { label: "Date", value: "23 January 2027" },
