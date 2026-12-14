@@ -16,9 +16,9 @@ const assignments = [
   "Finish Line",
 ];
 
-export default function RegistrationForm() {
+export default function RegistrationForm({ volunteerOnly = false }: { volunteerOnly?: boolean }) {
   const [status, setStatus] = useState<RegistrationStatus>("idle");
-  const [registrationType, setRegistrationType] = useState<RegistrationType>("participant");
+  const [registrationType, setRegistrationType] = useState<RegistrationType>(volunteerOnly ? "volunteer" : "participant");
   const [message, setMessage] = useState("");
   const [confirmedName, setConfirmedName] = useState("");
   const [managementCode, setManagementCode] = useState("");
@@ -75,7 +75,7 @@ export default function RegistrationForm() {
       setConfirmedName(common.full_name);
       setManagementCode(typeof result?.managementCode === "string" ? result.managementCode : "");
       form.reset();
-      setRegistrationType("participant");
+      setRegistrationType(volunteerOnly ? "volunteer" : "participant");
       setStatus("success");
       setMessage("");
     } catch (error) {
@@ -132,11 +132,11 @@ export default function RegistrationForm() {
       </div>
 
       <div className="registration-form-intro">
-        <p>Choose whether you are registering to march or volunteer. Volunteer registration is separate from participant registration.</p>
+        <p>{volunteerOnly ? "Thank you for supporting the Norwegian Foot March. Complete the form below to register as a volunteer." : "Choose whether you are registering to march or volunteer. Volunteer registration is separate from participant registration."}</p>
         <p className="registration-required-note">Fields marked with * are required.</p>
       </div>
 
-      <fieldset className="registration-fieldset">
+      {!volunteerOnly && (      <fieldset className="registration-fieldset">
         <legend>Registration type</legend>
         <div className="registration-field">
           <label htmlFor="registration_type">I want to *</label>
@@ -150,7 +150,7 @@ export default function RegistrationForm() {
           </select>
           <span className="registration-help">Choose one. You cannot register as both a participant and a volunteer through the same registration.</span>
         </div>
-      </fieldset>
+      </fieldset>\n      )}
 
       <fieldset className="registration-fieldset">
         <legend>{registrationType === "participant" ? "Participant information" : "Volunteer information"}</legend>
