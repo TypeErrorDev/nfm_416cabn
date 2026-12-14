@@ -24,7 +24,7 @@ const slides = [
     src: "/route-turnaround-1.png",
     alt: "Turnaround Point 1 at O'Side Rock Garden traffic circle",
     title: "Turnaround Point 1",
-    description: "O'Side Rock Garden / Traffic Circle",
+    description: "At the fork, stay left toward N. Cleveland Street. Turn right onto Surfrider Way, then right onto The Strand N and Breakwater Way. Turn left onto Pacifica Street, then rejoin the bike trail.",
     width: 1200,
     height: 900,
   },
