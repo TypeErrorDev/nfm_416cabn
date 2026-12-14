@@ -146,6 +146,12 @@ export async function POST(request: NextRequest) {
   }
 
   const registrationType = record.registration_type;
+  if (registrationType === "participant") {
+    return NextResponse.json(
+      { error: "Participant registration is closed. Thank you for your interest." },
+      { status: 403 },
+    );
+  }
   if (registrationType !== "participant" && registrationType !== "volunteer") {
     return NextResponse.json({ error: "Choose participant or volunteer registration." }, { status: 400 });
   }
