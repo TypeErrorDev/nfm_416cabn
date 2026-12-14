@@ -150,7 +150,8 @@ export default function RegistrationForm({ volunteerOnly = false }: { volunteerO
           </select>
           <span className="registration-help">Choose one. You cannot register as both a participant and a volunteer through the same registration.</span>
         </div>
-      </fieldset>\n      )}
+      </fieldset>
+      )}
 
       <fieldset className="registration-fieldset">
         <legend>{registrationType === "participant" ? "Participant information" : "Volunteer information"}</legend>
