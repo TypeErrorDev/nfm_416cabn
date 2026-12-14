@@ -19,7 +19,7 @@ export default function Navbar() {
         </a>
         <div className="nav-links">
           {navigationItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-          <a className="nav-cta" href="/register">Register now</a>
+          <a className="nav-cta" href="/volunteer">Volunteer sign-up</a>
         </div>
       </nav>
     </header>

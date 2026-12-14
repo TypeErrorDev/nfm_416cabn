@@ -1,24 +1,27 @@
 import Link from "next/link";
-import RegistrationForm from "./RegistrationForm";
 
 export default function RegistrationPage() {
   return (
     <main className="registration-page">
-      <div className="registration-card registration-card-wide">
+      <div className="registration-card">
         <p className="eyebrow">Ares Company · Oceanside, California</p>
-        <h1>Norwegian Foot March Registration</h1>
+        <h1>Participant Registration Closed</h1>
         <p className="registration-lead">
-          Submit your participant information for the Norwegian Foot March scheduled for
-          January 23, 2027, in Oceanside, California.
+          Thank you for the tremendous interest in the Norwegian Foot March.
+          We have reached 62 participant registrations, and the participant
+          registration period is now closed.
         </p>
         <div className="registration-notice">
-          <strong>Event-day overview</strong>
+          <strong>Thank you for your support</strong>
           <p>
-            Registration and check-in are 4:00–4:30 AM at the western trailhead of the San Luis Rey River Bike Trail on January 23, 2027. Formation and the safety briefing are at 4:45 AM, and the march begins from that same trailhead at 5:30 AM. The course is 30K (18.64 miles), with an 11:30 AM completion cutoff. Participation is free. Advance registration is encouraged; walk-up registration is also accepted during check-in.
+            We appreciate everyone who signed up to take part in this event.
+            Participant registration is no longer available.
           </p>
         </div>
-        <RegistrationForm />
-        <div className="confirmation-actions"><Link className="btn btn-ghost registration-home-link" href="/">Return to event home</Link><Link className="btn btn-ghost" href="/manage-registration">Already registered? Manage your registration</Link></div>
+        <div className="confirmation-actions">
+          <Link className="btn btn-primary" href="/volunteer">Register as a volunteer</Link>
+          <Link className="btn btn-ghost registration-home-link" href="/">Return to event home</Link>
+        </div>
       </div>
     </main>
   );

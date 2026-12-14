@@ -7,7 +7,7 @@ const eventFacts = [
   { label: "Date", value: "23 January 2027" },
   { label: "Location", value: "Oceanside, California" },
   { label: "Host unit", value: "Ares Company" },
-  { label: "Registration", value: "Open" },
+  { label: "Participant registration", value: "Closed" },
 ];
 
 const scheduleItems = [
@@ -63,7 +63,8 @@ export default function Home() {
                 ))}
               </dl>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="/register">Register now <span aria-hidden="true">↗</span></a>
+                <a className="btn btn-primary" href="/register">Participant registration closed</a>
+                <a className="btn btn-ghost" href="/volunteer">Register as a volunteer <span aria-hidden="true">↗</span></a>
                 <a className="btn btn-ghost" href="#event-info">Event information</a>
                 <a className="btn btn-ghost" href="#preparation">Training &amp; preparation</a>
               </div>
@@ -96,7 +97,7 @@ export default function Home() {
               <span className="fact-label">{fact.label}</span>
             </div>
           ))}
-          <div className="fact-tile"><span className="fact-index">04</span><span className="fact-value">Open</span><span className="fact-label">Registration</span></div>
+          <div className="fact-tile"><span className="fact-index">04</span><span className="fact-value">Closed</span><span className="fact-label">Participant registration</span></div>
         </section>
 
         <section id="history" className="content-section history-section" aria-labelledby="history-title">
@@ -210,7 +211,7 @@ export default function Home() {
 
         <section id="updates" className="content-section updates-section" aria-labelledby="updates-title">
           <div className="updates-heading"><div><p className="eyebrow">From the organizers</p><h2 id="updates-title">Event updates</h2></div><p>Announcements and participant guidance will be published here as they become available.</p></div>
-          <article className="update-card"><div className="update-meta"><span>Ares Company</span><span>Event Update</span></div><h3>Norwegian Foot March · Oceanside</h3><p>The event has been approved by the Norwegian Embassy, and registration for the event is now OPEN</p></article>
+          <article className="update-card"><div className="update-meta"><span>Ares Company</span><span>Event Update</span></div><h3>Norwegian Foot March · Oceanside</h3><p>The event has reached 62 participant registrations. Participant registration is now closed. Volunteers are still welcome to sign up.</p></article>
         </section>
 
         <section id="faq" className="content-section faq-section" aria-labelledby="faq-title">
@@ -220,7 +221,7 @@ export default function Home() {
             <p className="section-intro">Quick answers and direct links to the information participants need most.</p>
           </div>
           <div className="homepage-faq">
-            <details><summary>How do I register?</summary><p>Online advance registration is encouraged and remains open through event day. Walk-up registration is also accepted during the 4:00–4:30 AM check-in window. Participation is free.</p></details>
+            <details><summary>How do I register?</summary><p>Thank you for your interest. Participant registration is now closed. Volunteer registration remains open at <a href="/volunteer">the volunteer registration page</a>.</p></details>
             <details><summary>Where does the march start and finish?</summary><p>Registration, check-in, formation, and the march start are all at the Mance Buchanon Park Playground (pending park-use approval). The march finishes at O&apos;Side Rock Garden near the beach.</p></details>
             <details><summary>Which completion time applies to me?</summary><p>Use the <a href="#standards">Standards &amp; Requirements</a> section. Select your age group and standard category in the dropdowns to display the time supplied for this event. Review the final participant instructions for any additional requirements.</p></details>
             <details><summary>How should I prepare for the march?</summary><p>Review the <a href="#preparation">Norwegian Foot March Training and Preparation Packet</a>. It covers progressive endurance training, rucking, footwear and equipment preparation, hydration, fueling, and recovery. It is general preparation guidance, not a substitute for the official event instructions.</p></details>
