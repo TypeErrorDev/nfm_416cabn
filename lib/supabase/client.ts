@@ -1,6 +1,10 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+let browserClient: SupabaseClient | null = null;
 
 export function getSupabaseBrowserClient() {
+  if (browserClient) return browserClient;
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
@@ -8,5 +12,6 @@ export function getSupabaseBrowserClient() {
     throw new Error("Supabase is not configured. Check your .env.local variables.");
   }
 
-  return createClient(url, publishableKey);
+  browserClient = createClient(url, publishableKey);
+  return browserClient;
 }

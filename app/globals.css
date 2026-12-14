@@ -1857,3 +1857,37 @@ a:focus-visible {
 .organizer-roster-tabs button.is-active { border-color:var(--color-brass); color:var(--color-brass); background:rgba(183,153,95,.1); }
 .volunteer-assignment-summary { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 0 20px; }
 @media(max-width:760px){.organizer-roster-tabs{flex-wrap:wrap}.volunteer-assignment-summary{grid-template-columns:1fr 1fr}}
+
+
+/* Interactive route map carousel */
+.route-carousel { display: grid; gap: 0; }
+.route-carousel-stage { position: relative; overflow: hidden; border: 1px solid var(--color-rule); background: #fff; }
+.route-carousel-image-button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+.route-carousel-image-button img { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: 16 / 9; object-fit: contain; }
+.route-carousel-image-button:focus-visible, .route-carousel-arrow:focus-visible, .route-carousel-dots button:focus-visible, .route-carousel-actions button:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+.route-carousel-zoom-hint { position: absolute; right: 12px; bottom: 12px; padding: 7px 10px; background: rgba(20,25,18,.82); color: var(--color-ink); font-family: var(--font-mono); font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; }
+.route-carousel-arrow { position: absolute; top: 50%; display: grid; width: 44px; height: 52px; place-items: center; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.35); background: rgba(20,25,18,.82); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+.route-carousel-previous { left: 12px; }
+.route-carousel-next { right: 12px; }
+.route-carousel-caption { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 82px; padding: 15px 18px; border: 1px solid var(--color-rule); border-top: 0; background: var(--color-ground-2); }
+.route-carousel-caption > div { display: grid; gap: 5px; }
+.route-carousel-caption strong { color: var(--color-ink); font-family: var(--font-display); font-size: .9rem; letter-spacing: .04em; text-transform: uppercase; }
+.route-carousel-caption span { color: var(--color-ink-dim); font-size: .82rem; }
+.route-carousel-count { flex: 0 0 auto; font-family: var(--font-mono); font-size: .68rem !important; }
+.route-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; }
+.route-carousel-dots, .route-carousel-actions { display: flex; align-items: center; gap: 9px; }
+.route-carousel-dots button { width: 9px; height: 9px; padding: 0; border: 1px solid var(--color-brass); border-radius: 50%; background: transparent; cursor: pointer; }
+.route-carousel-dots button.is-active { background: var(--color-brass); }
+.route-carousel-actions button { padding: 8px 12px; border: 1px solid var(--color-olive-line); color: var(--color-ink); font-family: var(--font-mono); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.route-carousel-actions button:hover { border-color: var(--color-brass); color: var(--color-brass); }
+.route-image-lightbox { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; gap: 12px; padding: 5vh 3vw; background: rgba(8,11,8,.96); cursor: zoom-out; }
+.route-image-lightbox img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 84vh; object-fit: contain; cursor: default; }
+.route-image-lightbox p { margin: 0; color: var(--color-ink); font-size: .82rem; text-align: center; }
+.route-image-lightbox-close { position: absolute; top: 18px; right: 24px; border: 0; background: transparent; color: #fff; font-size: 2.5rem; cursor: pointer; }
+@media (max-width: 600px) {
+  .route-carousel-caption { align-items: flex-start; }
+  .route-carousel-caption span { font-size: .75rem; }
+  .route-carousel-count { white-space: nowrap; }
+  .route-carousel-controls { align-items: flex-start; flex-direction: column; }
+  .route-carousel-image-button img { aspect-ratio: 4 / 3; }
+}
